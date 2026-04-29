@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Tarot Simples</title>
+
   <style>
     body {
       font-family: Arial;
@@ -10,6 +11,20 @@
       background: #1a1a2e;
       color: white;
       padding: 50px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      font-size: 18px;
+      font-weight: normal;
+      color: #ccc;
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+      line-height: 1.4;
     }
 
     button {
@@ -22,15 +37,29 @@
       cursor: pointer;
     }
 
+    button:hover {
+      background: #a020f0;
+    }
+
     .carta {
       margin-top: 30px;
       font-size: 22px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
     }
   </style>
 </head>
+
 <body>
 
 <h1>🔮 Tarot dos Arcanos Maiores</h1>
+
+<p class="subtitulo">
+  Concentre-se e clique no botão abaixo para receber uma mensagem e aconselhamento para o seu momento.
+</p>
+
 <button onclick="tirarCarta()">Tirar uma carta</button>
 
 <div class="carta" id="resultado"></div>
@@ -41,8 +70,7 @@
     { nome: "O Mago", significado: "Eu manifesto tudo lapidando e desenvolvendo todas as minhas habilidades juntamente com todas as ferramentas que possuo." },
     { nome: "A Sacerdotisa", significado: "Estudando e observando minha intuição, eu silencio, acessando conhecimentos ocultos e entendendo o que acontece dentro de mim e ao meu redor." },
     { nome: "A Imperatriz", significado: "Manifesto minha abundância, criatividade e nutrição, integrando minha energia feminina, me amando e sendo como sou (representa o arquétipo da mãe)." },
-    { nome: "O Imperador", significado: "Com a minha imponência, análise, racionalidade e estratégia, eu controlo, promovendo a estabilidade e abundância material (representa o arquétipo
-do pai)." },
+    { nome: "O Imperador", significado: "Com a minha imponência, análise, racionalidade e estratégia, eu controlo, promovendo a estabilidade e abundância material (representa o arquétipo do pai)." },
     { nome: "O Hierofante", significado: "Eu integro meus valores espirituais com a matéria. Como um mestre, realizo a ponte entre o plano sagrado/divino e o plano físico levando conhecimento e maestria através de tradição e doutrinação." },
     { nome: "Os Enamorados", significado: "Eu descubro o amor e realizo as minhas escolhas sempre seguindo o caminho do coração e do amor, do sutil e da minha essência." },
     { nome: "O Carro", significado: "Eu persevero, buscando sempre o equilíbrio e harmonia nas minhas decisões. Controlando a minha mente, sempre avanço em direção aos meus objetivos." },
@@ -67,7 +95,7 @@ do pai)." },
     const carta = cartas[sorteio];
 
     document.getElementById("resultado").innerHTML =
-      "<strong>" + carta.nome + "</strong><br>" + carta.significado;
+      "<strong>" + carta.nome + "</strong><br><br>" + carta.significado;
   }
 </script>
 
