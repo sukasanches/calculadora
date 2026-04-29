@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarot Simples</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #1a1a2e;
+      color: white;
+      padding: 50px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      background: purple;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .carta {
+      margin-top: 30px;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔮 Tarot dos Arcanos Maiores</h1>
+<button onclick="tirarCarta()">Tirar uma carta</button>
+
+<div class="carta" id="resultado"></div>
+
+<script>
+  const cartas = [
+    { nome: "O Louco", significado: "Sigo sempre meu coração, sem expectativas ou bagagens e na leveza de novas descobertas e novos inícios. Eu sou quem sou!" },
+    { nome: "O Mago", significado: "Poder de ação, iniciativa" },
+    { nome: "A Sacerdotisa", significado: "Intuição, mistério" },
+    { nome: "A Imperatriz", significado: "Fertilidade, criação" },
+    { nome: "O Imperador", significado: "Autoridade, estrutura" },
+    { nome: "O Hierofante", significado: "Tradição, ensinamentos" },
+    { nome: "Os Enamorados", significado: "Escolhas, amor" },
+    { nome: "O Carro", significado: "Determinação, vitória" },
+    { nome: "A Força", significado: "Coragem, autocontrole" },
+    { nome: "O Eremita", significado: "Reflexão, busca interior" },
+    { nome: "A Roda da Fortuna", significado: "Mudanças, destino" },
+    { nome: "A Justiça", significado: "Equilíbrio, verdade" },
+    { nome: "O Enforcado", significado: "Nova perspectiva" },
+    { nome: "A Morte", significado: "Transformação, fim de ciclo" },
+    { nome: "A Temperança", significado: "Equilíbrio, calma" },
+    { nome: "O Diabo", significado: "Apego, ilusões" },
+    { nome: "A Torre", significado: "Ruptura, mudanças bruscas" },
+    { nome: "A Estrela", significado: "Esperança, fé" },
+    { nome: "A Lua", significado: "Emoções, ilusões" },
+    { nome: "O Sol", significado: "Alegria, sucesso" },
+    { nome: "O Julgamento", significado: "Renascimento, despertar" },
+    { nome: "O Mundo", significado: "Conclusão, realização" }
+  ];
+
+  function tirarCarta() {
+    const sorteio = Math.floor(Math.random() * cartas.length);
+    const carta = cartas[sorteio];
+
+    document.getElementById("resultado").innerHTML =
+      "<strong>" + carta.nome + "</strong><br>" + carta.significado;
+  }
+</script>
+
+</body>
+</html>
